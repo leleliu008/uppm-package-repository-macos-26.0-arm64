@@ -1,7 +1,13 @@
-name: publish
+name: publish a new release
+
+permissions:
+  contents: write
 
 on:
-  workflow_dispatch
+  workflow_dispatch:
+
+  schedule:
+    - cron: '0 0 3 * *'
 
 jobs:
 
@@ -9,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pkg: [ nodejs@24, simplex-chat, psc-package, swift-sh, swiftly, unxip, xcbeautify, swift-outdated, swiftformat, mist-cli, swiftdraw, swiftlint, swift-format, swift-section]
+        pkg: [ nodejs@24, simplex-chat, psc-package, mist-cli, swift-format, swift-outdated, swift-section, swift-sh, swiftdraw, swiftformat, swiftlint, swiftly, unxip, xcbeautify]
 
     runs-on: macos-26
 
@@ -63,12 +69,13 @@ jobs:
           path: |
             ./*.tar.xz
             ./*.yml
+
 
   build1:
     strategy:
       fail-fast: false
       matrix:
-        pkg: [ aalib, abook, act, actionlint, adig, ag, age, alacritty, alass, algernon, aliyun-cli, amfora, anchor-cli, antibody, aom, apkeep, aptly, archiver, args, aria2, arping, atuin, autoconf-archive, automake, autossh, awk, axel, azcopy, b3sum, bandwhich, base16, base64, bash, basis_universal, bat, bazelisk, bc, bcrypt, bear, bear@3, berkeley-db, bgrep, binaryen, bind, binocle, biome, bison, bit, bitcoin, bk, blockhash, bmake, boringssl, botan, bottom, boxes, brook, broot, brotli, bsdtar, bssl, buf, bullet, byacc, bzip2, bzip3, caddy, calc, cargo-c, cargo-deb, carthage, catch2, catimg, cbindgen, ccache, cereal, c-examples, cflow, cgal, chafa, cheat, check, chezmoi, chicken, chinese-calendar, choose, chrome-cli, cilium-cli, cli11, clog, cmake, cmake@3, cmark, cmatrix, code-cli, colima, coreutils, cotp, cpio, cppcheck, cppunit, cpufetch, cpuid, cpuinfo, croc, crosstool-ng, crowbook, ctop, cue, curl, curlie, cxxopts, d2, darkhttpd, dasel, dash, dav1d, ddgr, delta, desktop-file-utils, difftastic, diffutils, distcc, dmalloc, dns2tcp, dnslookup, dnsmap, dnsx]
+        pkg: [ aalib, abook, act, actionlint, adig, ag, age, alacritty, alass, algernon, aliyun-cli, amfora, anchor-cli, antibody, aom, apkeep, aptly, archiver, args, aria2, arping, atuin, autoconf-archive, automake, autossh, awk, axel, azcopy, b3sum, bandwhich, base16, base64, bash, basis_universal, bat, bazelisk, bc, bcrypt, bear, bear@3, berkeley-db, bgrep, binaryen, bind, binocle, biome, bison, bit, bitcoin, bk, blockhash, bmake, boringssl, botan, bottom, boxes, brook, broot, brotli, bsdtar, bssl, buf, bullet, byacc, bzip2, bzip3, c-examples, cabin, caddy, calc, cargo-about, cargo-all-features, cargo-auditable, cargo-bundle, cargo-c, cargo-deb, cargo-generate, cargo-hack, cargo-llvm-cov, cargo-llvm-lines, cargo-make, cargo-nextest, carthage, catch2, catimg, cbindgen, ccache, cereal, cflow, cgal, chafa, cheat, check, chezmoi, chicken, chinese-calendar, choose, chrome-cli, cilium-cli, cli11, clog, cmake, cmake@3, cmark, cmatrix, code-cli, colima, coreutils, cotp, cpio, cppcheck, cppunit, cpufetch, cpuid, cpuinfo, croc, crosstool-ng, crowbook, ctop, cue, curl, curlie, cxxopts, d2, darkhttpd, dasel, dash, dav1d, ddgr, delta, desktop-file-utils, difftastic, diffutils, distcc, dmalloc, dns2tcp, dnslookup, dnsmap, dnsx, dog, doggo, dolt, dos2unix, dot_static, doxygen, dtc, dua, duf, dufs, duktape, dust, dylibbundler, easyutils, ed, elftool, elvish, epsilon, erdtree, esbuild, ethereum, exa, execline, exhale, exif, exiv2, eza, faac, faad2, fastfetch, fcp, fd, fdroidcl, fff, figlet, file, findent, findutils, fish, fish@3, flac, flatc, flex, flock, fnm, fontconfig, frei0r, fribidi, fselect, fsmon, fswatch, fx, fzf, fzy, g, garble, gat, gawk, gbt, gcli, gdu, gemgen, geographiclib, germanium, getopt, gettext-tools, gf, gh, ghostscript, ghr, giflib, gindent, git, git-cliff, git-lfs, gitui, gitwatch, glew, glib-tools, glow, glslang, gm4, gmake, gn, gnu-barcode, gnu-which, gnuplot, go-md2man, go-tools, godu, gogs, gojq, gomobile, google-benchmark, gopls, goreleaser, gosh, gotop, gotty, gox, gpatch, gperf, gping, gpsim, gputils, graphqxl, grep, grex, groff, gron, grpc-plugins, gsed, gtar, gtime, gtk-doc, gum, gzip]
 
     runs-on: macos-26
 
@@ -122,12 +129,13 @@ jobs:
           path: |
             ./*.tar.xz
             ./*.yml
+
 
   build2:
     strategy:
       fail-fast: false
       matrix:
-        pkg: [ dog, doggo, dolt, dos2unix, dot_static, doxygen, dtc, dua, duf, dufs, duktape, dust, dylibbundler, easyutils, ed, elftool, elvish, epsilon, erdtree, esbuild, ethereum, exa, execline, exhale, exif, exiv2, eza, faac, faad2, fastfetch, fcp, fd, fdroidcl, fff, figlet, file, findent, findutils, fish, fish@3, flac, flatc, flex, flock, fnm, fontconfig, frei0r, fselect, fsmon, fswatch, fx, fzf, fzy, g, garble, gat, gawk, gbt, gcli, gdu, gemgen, geographiclib, germanium, getopt, gettext-tools, gf, gh, ghostscript, ghr, giflib, gindent, git, git-cliff, git-lfs, gitui, gitwatch, glew, glib-tools, glow, glslang, gm4, gmake, gn, gnu-barcode, gnuplot, gnu-which, godu, gogs, gojq, go-md2man, gomobile, google-benchmark, gopls, goreleaser, gosh, go-tools, gotop, gotty, gox, gpatch, gperf, gping, gpsim, gputils, graphqxl, grep, grex, groff, gron, grpc-plugins, gsed, gtar, gtime, gtk-doc, gum, gzip, halibut, hdiffpatch, helix, helm, help2man, hevi, hexdump, hexyl, hpack, htop, httpx, hugo]
+        pkg: [ halibut, hdiffpatch, helix, helm, help2man, hevi, hexdump, hexyl, hpack, htop, httpx, hugo, hunspell, hurl, hydroxide, hyperfine, id3lib, ideviceinstaller, intltool, invoice, jackaudio, jaq, jbig2dec, jfrog-cli, jj, jless, jo, joshuto, jpegoptim, jq, json-glib, jump, just, k9s, ko, kondo, krb5, lame, lazydocker, lazygit, lazyjournal, lazysql, lcms2, lcov, less, lf, libLIEF, libaec, libaria2, libasprintf, libasync++, libatomic_ops, libb2, libb64, libbcrypt, libbrpc, libbsd, libcaca, libcaf, libcddb, libcdio, libcfitsio, libcgif, libchafa, libcpu_features, libcpuinfo, libcroco, libcss, libczmq, libduktape, libelf, libepoxy, libexhale, libexiv2, libfaac, libfdk-aac, libflatbuffers, libftgl, libglm, libgraphene, libicu@75, libilbc, libimagequant, libintl-lite, libirecovery, libisl, libisoburn, libixwebsocket, libjpeg, libkcp, libkrb5, liblinear, liblmdb, libmaxminddb, libmesalink, libmetalink, libmhash, libmicrohttpd, libmill, libmimalloc, libminiz, libmms, libmpc, libmpir, libmpv, libnetpbm, libnng, libolm, libopenal, libopencolorio, libopenh264, libp11-kit, libphonenumber, libphysfs, libpipeline, libpkcs11-helper, libpng++, libpugixml, libqalculate, libqpdf, libquiche, libraqm, librasterlite2, libraw, libre, librealsense, libressl, libresvg, librist, librtmp, libsdl3, libsimdjson, libsjpeg, libskcms, libsmi, libsndfile, libspectre, libspng, libsrtp, libsvg, libsvm, libtalloc, libtbox, libtextstyle, libthai, libtinyxml2, libtool, libtorrent-rasterbar, libtre, libtwolame, libultrahdr, libunbound, libupnp, libusrsctp, libuuid, libuvwasi, libvips, libwasmtime, libwavpack, libwebm, libwmf, libwolfssh, libxcursor, libxdamage, libxls, libxml2-python3, libxmlrpc-c, libxpresent, libxscrnsaver, libxshmfence, libxvmc, libxxf86vm, libyajl, libyuv, libyyjson, libzim, libzlog, libzsv, libzzip, lighttpd, lima, links, livego, lla, llvm+clang+lld@18, llvm+clang+lld@20, llvm+clang@18, llvm@17, llvm@18, llvm@19, llvm@20, llvm@21, lmdb, lodepng, log4cplus, lolcat, lrzip, lsd, lsof, lua, luajit, luau, lunatic, lunzip, lychee, lynx, lz4, lzip, lzo, lzop, magic_enum, mandoc, marisa, mawk, mcfly, md4c, mdbook, mdcat, mediainfo, mesa, mftrace, minisign, mkcert, mkcue, mksh, mold, mole, moreutils, mosh, mozjpeg, mozjpeg2, mpg123, mpv, msgpack-c, mujs, mupdf, nano, nanobrew, nanomsg, nap, nasm, navi, ncdu, neofetch, netcat, nethogs, netpbm, nghttp2, nghttp3, nginx, ngtcp2, nim, ninja, nnn, nodejs@20, nodejs@22]
 
     runs-on: macos-26
 
@@ -181,12 +189,13 @@ jobs:
           path: |
             ./*.tar.xz
             ./*.yml
+
 
   build3:
     strategy:
       fail-fast: false
       matrix:
-        pkg: [ hunspell, hurl, hydroxide, hyperfine, id3lib, ideviceinstaller, intltool, invoice, jackaudio, jaq, jbig2dec, jemalloc, jfrog-cli, jj, jless, jo, joshuto, jpegoptim, jq, json-glib, jump, just, k9s, kcp, ko, kondo, krb5, lame, lazydocker, lazygit, lazyjournal, lazysql, lcms2, lcov, less, lf, libaec, libaria2, libasprintf, libasync++, libatomic_ops, libb2, libb64, libbcrypt, libbrpc, libbsd, libcaca, libcaf, libcddb, libcdio, libcfitsio, libcgif, libchafa, libcpu_features, libcpuinfo, libcroco, libcss, libczmq, libduktape, libepoxy, libexhale, libexiv2, libfaac, libfdk-aac, libflatbuffers, libftgl, libgit2@1.7, libglm, libgraphene, libicu@75, libilbc, libimagequant, libintl-lite, libirecovery, libisl, libisoburn, libixwebsocket, libjpeg, libkrb5, libLIEF, liblinear, libllhttp, liblmdb, libmaxminddb, libmesalink, libmetalink, libmhash, libmicrohttpd, libmill, libmimalloc, libminiz, libmms, libmpc, libmpir, libmpv, libnetpbm, libnng, libolm, libopenh264, libp11-kit, libphonenumber, libphysfs, libpipeline, libpkcs11-helper, libpng++, libpugixml, libqalculate, libqpdf, libquiche, libraqm, librasterlite2, libraw, libre, librealsense, libressl, libresvg, librist, librtmp, libsimdjson, libsjpeg, libskcms, libsmi, libsndfile, libspectre, libspng, libsrtp, libsvg, libsvm]
+        pkg: [ nsh, ntbtls, nuclei, nushell, oat++, obfs4proxy, oggz, oha, oksh, ollama, omake, onefetch, openal-soft, opencc, opencolorio, opencv, openfst, openjpeg, openlibm, openmpi, openslide, openssh, openssl, ops, opus-tools, orbiton, orcc, osx-cpu-temp, ouch, oxlint, p7zip, packcc, pandoc, patchelf, pax, pbzip2, pcapplusplus, pcre2grep, pegof, pget, pigz, pjsip, pkg-config, pkgconf, plog, plzip, png, pngcheck, pngquant, pngsplit, poco, potrace, ppkg, prek, procs, progress, proj, proj7, proto-cli, psimd, pup, putty, pv, pybind11, python@3.10, python@3.11, python@3.12, python@3.13, python@3.15, python@3.9, q, qalc, qbittorrent-cli, qemu, qman, qpdf, qrencode, quickjs, ragel, rang, ranger, rapidjson, rav1e, rbspy, rclone, re2c, readpe, redis, restic, resvg, rhash, ripgrep, ripgrep-all, rlwrap, rover, rsass, rsign2, rsync, rtmpdump, rtorrent, ruby, ruby@3, ruff, rust-analyzer, rustic, rustup-init, samtools, samurai, sassc, scc, sccache, scdoc, screenresolution, sd, semtools, shc, shell2http, shellcheck, shellharden, shiori, signify, silicon, sl, slang, slumber, sndfile, socat, soundtouch, speex, spirv-cross, spirv-llvm-translator, spirv-tools, sq, sqldiff, sqlite-analyzer, sqlite3, starship, stew, sttr, stwolame, stylua, subfinder, superfile, supervisord, suricata, svn-lite, svt-av1, swc, swig, syncthing, sysinfo, szip, t1utils, taglib, tarlz, tcc, tcpdump, tcping, tealdeer, tectonic, tengo, termsvg, terragrunt, tesseract, texinfo, tic, tiff, tig, timg, tinymist, tinysearch, tldr, tlrc, tmux, tokei, toml++, toml11, tor, torsocks, totp-cli, tre, tree, tree-sitter, trietool, trivy, ttyd, ttygif, ttyrec, tut, tweego, twolame, typos, typst, typstyle, uctags, unbound, unison, unixodbc, unrar, unzip, update-mime-database, uppm, uppm@0.15.2, uppm@0.15.3, uppm@0.15.4, upx, utf8.h, util-linux, uutils-coreutils, uv, vala, vale, valijson, vapoursynth, vegeta, viddy, virustotal-cli, viu, vlang, volta, vorbis-tools, vsftpd, w3m, wabt, wasm-pack, wasm3, wasmer, wasmtime, watchexec, watchman, wavpack, webhook, webp, webp-pixbuf-loader, websocat, websocketpp, wget, wget2, whois, wiki-tui, woff2, wolfssh, wrk, wuzz, x264, x265, xclip, xcpkg, xdo, xdotool, xh, xinput, xmake, xmlto, xmlutils, xmlwf]
 
     runs-on: macos-26
 
@@ -240,189 +249,13 @@ jobs:
           path: |
             ./*.tar.xz
             ./*.yml
+
 
   build4:
     strategy:
       fail-fast: false
       matrix:
-        pkg: [ libtalloc, libtbox, libtextstyle, libthai, libtinyxml2, libtool, libtorrent-rasterbar, libtre, libtwolame, libultrahdr, libunbound, libupnp, libusrsctp, libuuid, libvips, libwasmtime, libwavpack, libwebm, libwmf, libwolfssh, libxcursor, libxdamage, libxls, libxml2-python3, libxpresent, libxscrnsaver, libxshmfence, libxvmc, libxxf86vm, libyajl, libyaml-cpp, libyuv, libyyjson, libzim, libzlog, libzsv, libzzip, lighttpd, lima, links, livego, lla, llvm+clang+lld@18, llvm+clang+lld@20, llvm+clang@18, llvm@17, llvm@18, llvm@19, llvm@20, llvm@21, lmdb, lodepng, log4cplus, lolcat, lrzip, lsd, lsof, lua, luajit, luau, lunatic, lunzip, lychee, lynx, lz4, lzip, lzo, lzop, magic_enum, mandoc, marisa, mawk, mbedtls@4, mcfly, md4c, mdbook, mdcat, mediainfo, mesa, mftrace, minisign, mkcert, mkcue, mksh, mold, mole, moreutils, mosh, mozjpeg, mozjpeg2, mpg123, mpv, msgpack-c, mujs, mupdf, nano, nanobrew, nanomsg, nap, nasm, navi, ncdu, neofetch, netcat, nethogs, netpbm, nghttp2, nghttp3, nginx, ngtcp2, nim, ninja, nnn, nodejs@20, nodejs@22, nsh, ntbtls, nuclei, nushell, oat++, obfs4proxy, oggz, oha, oksh, ollama, omake, onefetch, openal-soft]
-
-    runs-on: macos-26
-
-    steps:
-      - run: curl -LO https://github.com/leleliu008/test/releases/download/2023.10.08/xcpkg-0.30.0-macos-26.0-arm64.release.tar.xz
-      - run: /usr/bin/bsdtar xf xcpkg-0.30.0-macos-26.0-arm64.release.tar.xz --strip-components=1
-      - run: rm xcpkg-0.30.0-macos-26.0-arm64.release.tar.xz
-
-      - run: bin/xcpkg about
-      - run: bin/xcpkg sysinfo
-
-      - run: bin/xcpkg update
-      - run: bin/xcpkg install MacOSX-26.0-arm64/${{ matrix.pkg }}
-
-      - name: pack
-        run: |
-          set -ex
-
-          install -d bundle/
-
-          for item in $(bin/xcpkg ls-installed)
-          do
-              bin/xcpkg bundle "$item" .tar.xz
-
-              PACKAGE_SUMMARY="$(bin/xcpkg show "$item" summary)"
-              PACKAGE_WEB_URL="$(bin/xcpkg show "$item" web-url)"
-              PACKAGE_VERSION="$(bin/xcpkg show "$item" version)"
-
-              PACKAGE_FILENAME="$(ls *.tar.xz)"
-
-              PACKAGE_BIN_SHA="$(bin/xcpkg util sha256sum "$PACKAGE_FILENAME")"
-
-              PACKAGE_NAME="${item#*/}"
-
-              cat > "$PACKAGE_NAME.yml" <<EOF
-          summary: $PACKAGE_SUMMARY
-          webpage: $PACKAGE_WEB_URL
-          version: $PACKAGE_VERSION
-          bin-url: $PACKAGE_FILENAME
-          bin-sha: $PACKAGE_BIN_SHA
-          EOF
-
-              mv *.tar.xz bundle/
-          done
-
-          mv bundle/*.tar.xz .
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: ${{ matrix.pkg }}
-          path: |
-            ./*.tar.xz
-            ./*.yml
-
-  build5:
-    strategy:
-      fail-fast: false
-      matrix:
-        pkg: [ opencc, opencolorio, opencv, openfst, openjpeg, openlibm, openmpi, openslide, openssh, openssl, ops, opus-tools, orbiton, orcc, osx-cpu-temp, ouch, oxlint, p7zip, packcc, pandoc, patchelf, pax, pbzip2, pcapplusplus, pcre2, pegof, pget, pigz, pjsip, pkgconf, pkg-config, plog, plzip, png, pngcheck, pngquant, pngsplit, poco, potrace, ppkg, prek, procs, progress, proj, proj7, proto-cli, psimd, pup, putty, pv, pybind11, python@3.10, python@3.11, python@3.12, python@3.13, python@3.9, q, qalc, qbittorrent-cli, qemu, qman, qpdf, qrencode, quickjs, ragel, rang, ranger, rapidjson, rav1e, rbspy, rclone, re2c, readpe, redis, restic, resvg, rhash, ripgrep, ripgrep-all, rlwrap, rover, rsass, rsign2, rsync, rtmpdump, rtorrent, ruby, ruff, rust-analyzer, rustic, rustup-init, samtools, samurai, sassc, scc, sccache, scdoc, screenresolution, sd, semtools, shc, shell2http, shellcheck, shellharden, shiori, signify, silicon, sl, slang, slumber, sndfile, socat, soundtouch, speex, spirv-tools, sq, sqldiff, sqlite3, sqlite-analyzer, starship, stew, sttr, stwolame, stylua, subfinder, superfile, supervisord, suricata]
-
-    runs-on: macos-26
-
-    steps:
-      - run: curl -LO https://github.com/leleliu008/test/releases/download/2023.10.08/xcpkg-0.30.0-macos-26.0-arm64.release.tar.xz
-      - run: /usr/bin/bsdtar xf xcpkg-0.30.0-macos-26.0-arm64.release.tar.xz --strip-components=1
-      - run: rm xcpkg-0.30.0-macos-26.0-arm64.release.tar.xz
-
-      - run: bin/xcpkg about
-      - run: bin/xcpkg sysinfo
-
-      - run: bin/xcpkg update
-      - run: bin/xcpkg install MacOSX-26.0-arm64/${{ matrix.pkg }}
-
-      - name: pack
-        run: |
-          set -ex
-
-          install -d bundle/
-
-          for item in $(bin/xcpkg ls-installed)
-          do
-              bin/xcpkg bundle "$item" .tar.xz
-
-              PACKAGE_SUMMARY="$(bin/xcpkg show "$item" summary)"
-              PACKAGE_WEB_URL="$(bin/xcpkg show "$item" web-url)"
-              PACKAGE_VERSION="$(bin/xcpkg show "$item" version)"
-
-              PACKAGE_FILENAME="$(ls *.tar.xz)"
-
-              PACKAGE_BIN_SHA="$(bin/xcpkg util sha256sum "$PACKAGE_FILENAME")"
-
-              PACKAGE_NAME="${item#*/}"
-
-              cat > "$PACKAGE_NAME.yml" <<EOF
-          summary: $PACKAGE_SUMMARY
-          webpage: $PACKAGE_WEB_URL
-          version: $PACKAGE_VERSION
-          bin-url: $PACKAGE_FILENAME
-          bin-sha: $PACKAGE_BIN_SHA
-          EOF
-
-              mv *.tar.xz bundle/
-          done
-
-          mv bundle/*.tar.xz .
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: ${{ matrix.pkg }}
-          path: |
-            ./*.tar.xz
-            ./*.yml
-
-  build6:
-    strategy:
-      fail-fast: false
-      matrix:
-        pkg: [ svn-lite, svt-av1, swc, swig, syncthing, sysinfo, szip, t1utils, taglib, tarlz, tcc, tcpdump, tcping, tealdeer, tectonic, tengo, termsvg, terragrunt, tesseract, texinfo, tic, tiff, tig, timg, tinymist, tinysearch, tldr, tlrc, tmux, tokei, toml++, toml11, tor, torsocks, totp-cli, tre, tree, tree-sitter, trietool, trivy, ttyd, ttygif, ttyrec, tut, tweego, twolame, typos, typst, typstyle, uctags, unbound, unison, unixodbc, unrar, unzip, update-mime-database, uppm, uppm@0.15.2, uppm@0.15.3, uppm@0.15.4, upx, utf8.h, util-linux, uutils-coreutils, uv, vala, vale, valijson, vapoursynth, vegeta, viddy, virustotal-cli, viu, vlang, volta, vorbis-tools, vsftpd, w3m, wabt, wasm3, wasmer, wasm-pack, wasmtime, watchexec, watchman, wavpack, webhook, webp, webp-pixbuf-loader, websocat, websocketpp, wget, wget2, whois, wiki-tui, woff2, wolfssh, wrk, wuzz, x264, x265, xclip, xcpkg, xdo, xdotool, xh, xinput, xmake, xmlto, xmlutils, xmlwf, xorriso, xpup, xq, xsltproc, xsv, xxd, xxhash, xz, yasm, yazi, ycm, yj, youtubedr, yq, zellij, zerobrew, zeta]
-
-    runs-on: macos-26
-
-    steps:
-      - run: curl -LO https://github.com/leleliu008/test/releases/download/2023.10.08/xcpkg-0.30.0-macos-26.0-arm64.release.tar.xz
-      - run: /usr/bin/bsdtar xf xcpkg-0.30.0-macos-26.0-arm64.release.tar.xz --strip-components=1
-      - run: rm xcpkg-0.30.0-macos-26.0-arm64.release.tar.xz
-
-      - run: bin/xcpkg about
-      - run: bin/xcpkg sysinfo
-
-      - run: bin/xcpkg update
-      - run: bin/xcpkg install MacOSX-26.0-arm64/${{ matrix.pkg }}
-
-      - name: pack
-        run: |
-          set -ex
-
-          install -d bundle/
-
-          for item in $(bin/xcpkg ls-installed)
-          do
-              bin/xcpkg bundle "$item" .tar.xz
-
-              PACKAGE_SUMMARY="$(bin/xcpkg show "$item" summary)"
-              PACKAGE_WEB_URL="$(bin/xcpkg show "$item" web-url)"
-              PACKAGE_VERSION="$(bin/xcpkg show "$item" version)"
-
-              PACKAGE_FILENAME="$(ls *.tar.xz)"
-
-              PACKAGE_BIN_SHA="$(bin/xcpkg util sha256sum "$PACKAGE_FILENAME")"
-
-              PACKAGE_NAME="${item#*/}"
-
-              cat > "$PACKAGE_NAME.yml" <<EOF
-          summary: $PACKAGE_SUMMARY
-          webpage: $PACKAGE_WEB_URL
-          version: $PACKAGE_VERSION
-          bin-url: $PACKAGE_FILENAME
-          bin-sha: $PACKAGE_BIN_SHA
-          EOF
-
-              mv *.tar.xz bundle/
-          done
-
-          mv bundle/*.tar.xz .
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: ${{ matrix.pkg }}
-          path: |
-            ./*.tar.xz
-            ./*.yml
-
-  build7:
-    strategy:
-      fail-fast: false
-      matrix:
-        pkg: [ zigmod, zip, zizmor, zlib, zlib-ng, zls, zola, zopfli, zoxide, zpaq, zsh, zstd, zsv, zsync, zutils]
+        pkg: [ xorriso, xpup, xq, xsltproc, xsv, xxd, xxhash, xz, yasm, yazi, ycm, yj, youtubedr, yq, zellij, zerobrew, zeta, zigmod, zip, zizmor, zlib, zlib-ng, zls, zola, zopfli, zoxide, zpaq, zsh, zstd, zsv, zsync, zutils]
 
     runs-on: macos-26
 
@@ -479,7 +312,7 @@ jobs:
 
 
   publish:
-    needs: [build0, build1, build2, build3, build4, build5, build6, build7]
+    needs: [build0, build1, build2, build3, build4]
 
     runs-on: ubuntu-latest
 
@@ -487,7 +320,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       - uses: actions/download-artifact@v8
         with:
@@ -497,28 +330,41 @@ jobs:
 
       - run: ls
 
+      - id: ts
+        run: |
+          TS="$(date +%Y.%m.%d)"
+          printf 'TS=%s\n' "$TS" >> "$GITHUB_OUTPUT"
+
       - run: |
           set -ex
 
-          TS="$(date +%Y.%m.%d)"
-
           I=0
           J=0
+          K=1
 
           for f in *.yml
           do
-            I="$(("$I" + 1))"
+            I="$((I + 1))"
 
-            if [ "$I" -eq 1 ] || [ "$I" -eq 1001 ] ; then
-              J="$(("$J" + 1))"
+            if [ "$I" -eq "$K" ] ; then
+                J="$((J + 1))"
+                K="$((K + 1000))"
 
-              TAGNAME="$TS.$J"
+                TAGNAME="${{ steps.ts.outputs.TS }}.$J"
 
-              gh release create "$TAGNAME" --title "$TAGNAME" --notes 'These packages are created by [xcpkg](https://github.com/leleliu008/xcpkg)'
-
+                gh release create "$TAGNAME" --title "$TAGNAME" --notes 'These packages are created using [xcpkg](https://github.com/leleliu008/xcpkg)'
             fi
 
             TARBALL_FILENAME="$(sed -n '/bin-url: /p' "$f" | cut -c10-)"
+
+            TARBALL_SHA_EXPECTED="$(sed -n '/bin-sha: /p' "$f" | cut -c10-)"
+            TARBALL_SHA_ACTUALLY="$(sha256sum "$TARBALL_FILENAME" | cut -d ' ' -f1)"
+
+            if [ "\TARBALL_SHA_EXPECTED" != "$TARBALL_SHA_ACTUALLY" ] ; then
+                printf 'sha256sum mismatch.\n    expect : %s\n    actual : %s\n' "$TARBALL_SHA_EXPECTED" "$TARBALL_SHA_ACTUALLY"
+                exit 1
+            fi
+
             TARBALL_URL="https://github.com/${{ github.repository }}/releases/download/$TAGNAME/$TARBALL_FILENAME"
 
             sed -i "/bin-url: /c bin-url: $TARBALL_URL" "$f"
@@ -528,17 +374,12 @@ jobs:
             gh release upload "$TAGNAME" "$TARBALL_FILENAME"
           done
 
-          #####################################################
+      - run: mv *.yml formula/
 
-          mv *.yml formula/
+      - run: git config --global user.name  leleliu008
+      - run: git config --global user.email leleliu008@gmail.com
 
-          #####################################################
-
-          git config --global user.name  "leleliu008"
-          git config --global user.email "leleliu008@gmail.com"
-
-          git pull
-
-          git add formula
-          git commit -m "release new version $TS"
-          git push origin master
+      - run: git pull
+      - run: git add formula
+      - run: git commit -m 'release version ${{ steps.ts.outputs.TS }}'
+      - run: git push origin master
